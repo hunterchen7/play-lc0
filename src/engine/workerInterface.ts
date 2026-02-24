@@ -169,6 +169,7 @@ export class Lc0Engine {
     history: string[],
     nodeLimit: number,
     timeLimitMs?: number,
+    temperature?: number,
   ): Promise<{
     bestMove: string
     bestVisits: number
@@ -183,7 +184,7 @@ export class Lc0Engine {
         return
       }
       this.pendingSearch = { resolve, reject }
-      this.post({ type: 'mctsSearch', fen, history, nodeLimit, timeLimitMs })
+      this.post({ type: 'mctsSearch', fen, history, nodeLimit, timeLimitMs, temperature })
     })
   }
 
