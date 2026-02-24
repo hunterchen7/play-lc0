@@ -160,9 +160,9 @@ self.onmessage = async (e: MessageEvent<WorkerRequest>) => {
 
     case 'mctsSearch': {
       try {
-        const { fen, history, nodeLimit, timeLimitMs, temperature } = msg
+        const { fen, history, nodeLimit, timeLimitMs } = msg
 
-        const result = await mctsSearch(fen, history, nodeLimit, timeLimitMs, temperature ?? 0, (progress) => {
+        const result = await mctsSearch(fen, history, nodeLimit, timeLimitMs, (progress) => {
           post({ type: 'mctsProgress', nodes: progress.nodes, totalNodes: progress.totalNodes })
         })
 

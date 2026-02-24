@@ -151,7 +151,6 @@ export async function mctsSearch(
   history: string[],
   nodeLimit: number,
   timeLimitMs?: number,
-  temperature: number = 0,
   onProgress?: (progress: MCTSProgress) => void,
 ): Promise<MCTSResult> {
   const rootGame = new Chess(fen)
@@ -229,8 +228,8 @@ export async function mctsSearch(
     }
   }
 
-  // Select best move by visit count (with optional temperature sampling)
-  const rankedMoves = [...root.children.entries()]
+  // Select best move by visit count
+  const sortedMoves = [...root.children.entries()]
     .map(([move, child]) => ({
       move,
       visits: child.visits,
@@ -239,36 +238,15 @@ export async function mctsSearch(
     }))
     .sort((a, b) => b.visits - a.visits)
 
-  let selectedMove: string
-  if (temperature > 0 && rankedMoves.length > 1) {
-    // Sample proportional to visits^(1/temperature)
-    const invTemp = 1 / temperature
-    const weights = rankedMoves.map(m => Math.pow(m.visits, invTemp))
-    const sumWeights = weights.reduce((a, b) => a + b, 0)
-    const rand = Math.random()
-    let cumulative = 0
-    selectedMove = rankedMoves[rankedMoves.length - 1].move // fallback
-    for (let i = 0; i < rankedMoves.length; i++) {
-      cumulative += weights[i] / sumWeights
-      if (rand <= cumulative) {
-        selectedMove = rankedMoves[i].move
-        break
-      }
-    }
-  } else {
-    selectedMove = rankedMoves[0].move
-  }
-
   const rootWdl: [number, number, number] = root.visits > 0
     ? [root.wdlSum[0] / root.visits, root.wdlSum[1] / root.visits, root.wdlSum[2] / root.visits]
     : [0.5, 0, 0.5]
 
-  const selectedEntry = rankedMoves.find(m => m.move === selectedMove)!
   return {
-    bestMove: selectedMove,
-    bestVisits: selectedEntry.visits,
+    bestMove: sortedMoves[0].move,
+    bestVisits: sortedMoves[0].visits,
     totalNodes: nodesSearched,
-    topMoves: rankedMoves.slice(0, 5),
+    topMoves: sortedMoves.slice(0, 5),
     wdl: rootWdl,
   }
 }
