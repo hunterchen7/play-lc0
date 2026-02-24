@@ -3,7 +3,7 @@ export type WorkerRequest =
   | { type: 'init'; modelUrl: string }
   | { type: 'getBestMove'; fen: string; history: string[]; legalMoves: string[]; temperature: number }
   | { type: 'evaluatePosition'; fen: string; history: string[] }
-  | { type: 'mctsSearch'; fen: string; history: string[]; nodeLimit: number; timeLimitMs?: number }
+  | { type: 'mctsSearch'; fen: string; history: string[]; nodeLimit: number; timeLimitMs?: number; temperature?: number }
 
 // Messages from worker to main thread
 export type WorkerResponse =

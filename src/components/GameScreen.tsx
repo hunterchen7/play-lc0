@@ -243,7 +243,7 @@ export function GameScreen({
         if (config.searchNodes > 0) {
           // MCTS search
           const timeLimitMs = config.searchTimeMs > 0 ? config.searchTimeMs : undefined;
-          const result = await engine.mctsSearch(fen, history, config.searchNodes, timeLimitMs);
+          const result = await engine.mctsSearch(fen, history, config.searchNodes, timeLimitMs, temperatureRef.current);
           bestMove = result.bestMove;
         } else {
           // Raw policy (no search)

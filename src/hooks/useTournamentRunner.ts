@@ -1488,6 +1488,7 @@ export function useTournamentRunner() {
                     fenHistory,
                     toMoveEntrant.searchNodes,
                     mctsTimeMs > 0 ? mctsTimeMs : undefined,
+                    toMoveEntrant.temperature,
                   ),
                   remainingMs(),
                 ),
